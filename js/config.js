@@ -8,8 +8,8 @@ const locale = ['localhost', '127.0.0.1', ''].includes(location.hostname) || /^(
 const sitoTest = /-test(\/|$)/.test(location.pathname);
 export const AMBIENTE = (qs.has('test') || /\/test\/?$/.test(location.pathname) || sitoTest || locale) ? 'test' : 'ufficiale';
 
-// Durata di una partita in secondi (2 minuti e mezzo). Solo nel test si può cambiare con ?durata=30
-export const DURATA = (AMBIENTE === 'test' && Number(qs.get('durata'))) || 150;
+// Durata di una partita in secondi (1 minuto e mezzo). Solo nel test si può cambiare con ?durata=30
+export const DURATA = (AMBIENTE === 'test' && Number(qs.get('durata'))) || 90;
 
 // Classifica online condivisa (Supabase). Finché url e chiave sono vuoti,
 // la classifica resta salvata sul singolo dispositivo.

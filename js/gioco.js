@@ -53,7 +53,9 @@ export class Gioco {
     this.fiocchi = Array.from({ length: 70 }, (_, i) => ({ x: rnd(0, this.W), y: rnd(0, this.H), r: i < 9 ? rnd(.9, 1.8) : rnd(.15, .55), f: rnd(.4, 1.3), o: rnd(0, 6), sfocato: i < 9 }));
     this.sl = { x: -20, y: this.H * .42, vx: 0, vy: 0, scudo: 0, inv: 0, lento: 0, frame: 0 };
     this.scuoti = 0; this.velocita = 0;
-    this.timer = { regalo: 1, camino: 2.2, nuvola: 14, pupazzo: 32, bug: 50, stella: rnd(22, 28) };
+    // i primi ostacoli di ogni tipo arrivano in proporzione alla durata (tempi pensati per 150 secondi)
+    const k = this.durata / 150;
+    this.timer = { regalo: 1, camino: 2.2, nuvola: 14 * k, pupazzo: 32 * k, bug: 50 * k, stella: rnd(22, 28) * k };
     this.stelleDate = 0;
     this.finito = false; this.attesaFine = 0;
     let x = -5; while (x < this.W + 40) { const v = Math.floor(Math.random() * CASE.length); this.case.push({ x, v }); x += CASE[v].w + rnd(0, 3); }
